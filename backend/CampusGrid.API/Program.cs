@@ -13,7 +13,12 @@ Log.Logger = new LoggerConfiguration().WriteTo.Console()
     .WriteTo.File("logs/campusgrid-.log", rollingInterval: RollingInterval.Day).CreateLogger();
 builder.Host.UseSerilog();
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler =
+            System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+    });
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddSignalR();

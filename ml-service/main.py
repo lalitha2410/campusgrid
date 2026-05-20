@@ -29,7 +29,7 @@ class DetectResponse(BaseModel):
 def get_or_train_model(key: str, values: List[float]) -> IsolationForest:
     if key not in model_cache or len(values) > 30:
         X = np.array(values).reshape(-1, 1)
-        model = IsolationForest(contamination=0.1, random_state=42, n_estimators=100)
+        model = IsolationForest(contamination=0.05, random_state=42, n_estimators=100)
         model.fit(X)
         model_cache[key] = model
     return model_cache[key]
