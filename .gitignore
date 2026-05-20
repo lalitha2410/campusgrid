@@ -1,0 +1,15 @@
+bin/
+obj/
+*.user
+.vs/
+node_modules/
+build/
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+reports-service/generated/
+*.log
+.vscode/
+.idea/
